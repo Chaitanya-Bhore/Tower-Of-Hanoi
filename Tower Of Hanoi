@@ -1,0 +1,32 @@
+def tower_of_hanoi(n, source, auxiliary, destination):
+    # Base case- This checks do we have only one disk left?
+    # n==3
+    if n == 1:   
+        print(f"Move Disk 1 from {source} to {destination}")
+        # f string- It lets us insert variables directly
+        # inside the string.
+        return
+
+    # Step 1: Move n-1 disks to auxiliary rod
+    tower_of_hanoi(n - 1, source, destination, auxiliary)
+# n=2
+    # Step 2: Move largest disk to destination
+    print(f"Move Disk {n} from {source} to {destination}")
+
+    # Step 3: Move n-1 disks from auxiliary to destination
+    tower_of_hanoi(n - 1, auxiliary, source, destination)
+
+
+# Main Program
+n = int(input("Enter number of disks: "))
+
+tower_of_hanoi(n, "A", "B", "C")
+
+
+# Move Disk 1 from A to C
+# Move Disk 2 from A to B
+# Move Disk 1 from C to B
+# Move Disk 3 from A to C
+# Move Disk 1 from B to A
+# Move Disk 2 from B to C
+# Move Disk 1 from A to C
